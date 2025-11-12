@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Phoenix Edge - Dashboard</title>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --primary-color: #ffd700;
+        --secondary-color: #ff6b35;
+        --dark-bg: #1a1a2e;
+        --card-bg: rgba(255, 255, 255, 0.05);
+        --text-light: #b0b0b0;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(
+          135deg,
+          #1a1a2e 0%,
+          #16213e 50%,
+          #0f3460 100%
+        );
+        color: #fff;
+        overflow-x: hidden;
+      }
+
+      /* Navigation Bar */
+      .navbar {
+        background: rgba(0, 0, 0, 0.3);
+        backdrop-filter: blur(10px);
+        padding: 15px 50px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        border-bottom: 1px solid rgba(255, 215, 0, 0.2);
+      }
+
+      .logo-section {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+
+      .logo-icon {
+        width: 50px;
+        height: 50px;
+        background: linear-gradient(
+          135deg,
+          var(--primary-color),
+          var(--secondary-color)
+        );
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        box-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+      }
+
+      .logo-text h1 {
+        font-size: 1.5rem;
+        color: var(--primary-color);
+        letter-spacing: 2px;
+      }
+
+      .logo-text p {
+        font-size: 0.75rem;
+        color: var(--text-light);
+      }
+
+      .user-section {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+
+      .user-info {
+        text-align: right;
+      }
+
+      .user-name {
+        color: var(--primary-color);
+        font-weight: 600;
+      }
+
+      .user-role {
+        font-size: 0.85rem;
+        color: var(--text-light);
+      }
+
+      .logout-btn {
+        padding: 10px 20px;
+        background: linear-gradient(135deg, var(--secondary-color), #c13584);
+        border: none;
+        border-radius: 8px;
+        color: #fff;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-weight: 600;
+      }
+
+      .logout-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(255, 107, 53, 0.4);
+      }
+
+      /* Hero Section */
+      .hero {
+        padding: 60px 50px;
+        text-align: center;
+        background: linear-gradient(
+          180deg,
+          rgba(255, 215, 0, 0.1) 0%,
+          transparent 100%
+        );
+      }
+
+      .hero h2 {
+        font-size: 3rem;
+        background: linear-gradient(
+          135deg,
+          var(--primary-color),
+          var(--secondary-color)
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 20px;
+        animation: fadeIn 1s ease-out;
+      }
+
+      .hero p {
+        font-size: 1.2rem;
+        color: var(--text-light);
+        max-width: 800px;
+        margin: 0 auto;
+        line-height: 1.8;
+        animation: fadeIn 1s ease-out 0.3s backwards;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Features Section */
+      .features-container {
+        padding: 40px 50px 80px;
+      }
+
+      .section-title {
+        text-align: center;
+        font-size: 2.5rem;
+        color: var(--primary-color);
+        margin-bottom: 50px;
+        letter-spacing: 1px;
+      }
+
+      .feature-card {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+        margin-bottom: 60px;
+        padding: 40px;
+        background: var(--card-bg);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 215, 0, 0.2);
+        border-radius: 20px;
+        transition: all 0.4s ease;
+        animation: slideIn 0.6s ease-out;
+      }
+
+      .feature-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        border-color: var(--primary-color);
+      }
+
+      .feature-card:nth-child(even) {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .feature-card:nth-child(even) .feature-image {
+        order: 2;
+      }
+
+      .feature-card:nth-child(even) .feature-content {
+        order: 1;
+      }
+
+      @keyframes slideIn {
+        from {
+          opacity: 0;
+          transform: translateX(-50px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      .feature-content {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .feature-icon {
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(
+          135deg,
+          var(--primary-color),
+          var(--secondary-color)
+        );
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        margin-bottom: 20px;
+      }
+
+      .feature-content h3 {
+        font-size: 2rem;
+        color: var(--primary-color);
+        margin-bottom: 15px;
+      }
+
+      .feature-content p {
+        color: var(--text-light);
+        line-height: 1.8;
+        font-size: 1.05rem;
+        margin-bottom: 20px;
+      }
+
+      .feature-list {
+        list-style: none;
+        margin-top: 15px;
+      }
+
+      .feature-list li {
+        padding: 10px 0;
+        color: var(--text-light);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .feature-list li i {
+        color: var(--secondary-color);
+        font-size: 1.2rem;
+      }
+
+      .feature-image {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+      }
+
+      .feature-visual {
+        width: 100%;
+        height: 300px;
+        background: linear-gradient(
+          135deg,
+          rgba(255, 215, 0, 0.1),
+          rgba(255, 107, 53, 0.1)
+        );
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 8rem;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .feature-visual::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(
+          circle,
+          rgba(255, 215, 0, 0.1) 0%,
+          transparent 70%
+        );
+        animation: rotate 10s linear infinite;
+      }
+
+      @keyframes rotate {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .feature-visual span {
+        position: relative;
+        z-index: 1;
+      }
+
+      /* Footer */
+      .footer {
+        background: rgba(0, 0, 0, 0.3);
+        padding: 30px 50px;
+        text-align: center;
+        border-top: 1px solid rgba(255, 215, 0, 0.2);
+      }
+
+      .footer p {
+        color: var(--text-light);
+        font-size: 0.9rem;
+      }
+
+      /* Responsive Design */
+      @media (max-width: 968px) {
+        .feature-card {
+          grid-template-columns: 1fr !important;
+        }
+
+        .feature-card:nth-child(even) .feature-image,
+        .feature-card:nth-child(even) .feature-content {
+          order: unset !important;
+        }
+
+        .navbar {
+          padding: 15px 20px;
+        }
+
+        .features-container {
+          padding: 40px 20px;
+        }
+
+        .hero h2 {
+          font-size: 2rem;
+        }
+      }
+    </style>
+    <style>
+      /* Chatbot Styles */
+      #chatbot {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        z-index: 1200;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+      }
+
+      #chatToggle {
+        background: linear-gradient(
+          135deg,
+          var(--primary-color),
+          var(--secondary-color)
+        );
+        color: #fff;
+        border: none;
+        border-radius: 50%;
+        width: 60px;
+        height: 60px;
+        font-size: 2rem;
+        box-shadow: 0 4px 16px rgba(255, 215, 0, 0.2);
+        cursor: pointer;
+        transition: box-shadow 0.3s, transform 0.2s;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      #chatToggle:hover {
+        box-shadow: 0 8px 24px rgba(255, 107, 53, 0.3);
+        transform: translateY(-2px) scale(1.05);
+      }
+
+      #chatWindow {
+        display: none;
+        flex-direction: column;
+        width: 340px;
+        max-width: 95vw;
+        background: var(--card-bg);
+        border: 1px solid rgba(255, 215, 0, 0.2);
+        border-radius: 18px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+        overflow: hidden;
+        animation: fadeIn 0.4s;
+      }
+
+      #chatWindow.active {
+        display: flex;
+      }
+
+      .chat-header {
+        background: linear-gradient(
+          135deg,
+          var(--primary-color),
+          var(--secondary-color)
+        );
+        color: #222;
+        padding: 16px 18px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 1.1rem;
+      }
+
+      .chat-header i {
+        margin-right: 8px;
+      }
+
+      #closeChat {
+        background: none;
+        border: none;
+        color: #222;
+        font-size: 1.2rem;
+        cursor: pointer;
+        transition: color 0.2s;
+      }
+
+      #closeChat:hover {
+        color: #c13584;
+      }
+
+      #chatMessages {
+        background: transparent;
+        padding: 18px 16px 10px 16px;
+        height: 220px;
+        overflow-y: auto;
+        font-size: 1rem;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .message {
+        padding: 10px 14px;
+        border-radius: 12px;
+        max-width: 85%;
+        word-break: break-word;
+        margin-bottom: 2px;
+        font-size: 0.98rem;
+        line-height: 1.5;
+      }
+
+      .bot-message {
+        background: linear-gradient(
+          135deg,
+          rgba(255, 215, 0, 0.13),
+          rgba(255, 107, 53, 0.1)
+        );
+        color: var(--primary-color);
+        align-self: flex-start;
+        border: 1px solid rgba(255, 215, 0, 0.13);
+      }
+
+      .user-message {
+        background: linear-gradient(135deg, var(--secondary-color), #c13584);
+        color: #fff;
+        align-self: flex-end;
+        border: 1px solid rgba(255, 107, 53, 0.13);
+      }
+
+      #chatForm {
+        display: flex;
+        border-top: 1px solid rgba(255, 215, 0, 0.1);
+        background: rgba(0, 0, 0, 0.08);
+        padding: 10px 12px;
+        gap: 8px;
+      }
+
+      #messageInput {
+        flex: 1;
+        border: none;
+        border-radius: 8px;
+        padding: 10px 12px;
+        font-size: 1rem;
+        background: rgba(255, 255, 255, 0.1);
+        color: #fff;
+        outline: none;
+        transition: background 0.2s;
+      }
+
+      #messageInput:focus {
+        background: rgba(255, 255, 255, 0.18);
+      }
+
+      #chatForm button[type="submit"] {
+        background: linear-gradient(135deg, var(--secondary-color), #c13584);
+        border: none;
+        color: #fff;
+        border-radius: 8px;
+        padding: 0 16px;
+        font-size: 1.2rem;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+
+      #chatForm button[type="submit"]:hover {
+        background: linear-gradient(135deg, #c13584, var(--secondary-color));
+      }
+
+      /* Feedback Button & Modal Styles */
+      #feedbackBtn {
+        position: fixed;
+        bottom: 30px;
+        left: 30px;
+        background: linear-gradient(135deg, var(--secondary-color), #c13584);
+        color: #fff;
+        border: none;
+        border-radius: 30px;
+        padding: 14px 28px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        box-shadow: 0 4px 16px rgba(255, 107, 53, 0.18);
+        cursor: pointer;
+        z-index: 1200;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        transition: box-shadow 0.3s, transform 0.2s;
+      }
+
+      #feedbackBtn:hover {
+        box-shadow: 0 8px 24px rgba(255, 107, 53, 0.28);
+        transform: translateY(-2px) scale(1.04);
+      }
+
+      #feedbackModal {
+        display: none;
+        position: fixed;
+        z-index: 1300;
+        left: 0;
+        top: 0;
+        width: 100vw;
+        height: 100vh;
+        background: rgba(26, 26, 46, 0.75);
+        align-items: center;
+        justify-content: center;
+        transition: background 0.3s;
+      }
+
+      #feedbackModal.active {
+        display: flex;
+      }
+
+      .feedback-content {
+        background: var(--card-bg);
+        border: 1px solid rgba(255, 215, 0, 0.18);
+        border-radius: 18px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+        padding: 36px 32px 28px 32px;
+        width: 370px;
+        max-width: 95vw;
+        display: flex;
+        flex-direction: column;
+        animation: fadeIn 0.4s;
+      }
+
+      .feedback-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 18px;
+      }
+
+      .feedback-header h2 {
+        font-size: 1.3rem;
+        color: var(--primary-color);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      #closeFeedback {
+        background: none;
+        border: none;
+        color: var(--secondary-color);
+        font-size: 1.3rem;
+        cursor: pointer;
+        transition: color 0.2s;
+      }
+
+      #closeFeedback:hover {
+        color: #c13584;
+      }
+
+      #feedbackForm .form-group {
+        margin-bottom: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      #feedbackForm label {
+        color: var(--primary-color);
+        font-size: 1rem;
+        font-weight: 500;
+      }
+
+      #feedbackForm input,
+      #feedbackForm textarea {
+        border: none;
+        border-radius: 8px;
+        padding: 10px 12px;
+        font-size: 1rem;
+        background: rgba(255, 255, 255, 0.1);
+        color: #fff;
+        outline: none;
+        transition: background 0.2s;
+        resize: none;
+      }
+
+      #feedbackForm input:focus,
+      #feedbackForm textarea:focus {
+        background: rgba(255, 255, 255, 0.18);
+      }
+
+      #feedbackForm textarea {
+        min-height: 70px;
+        max-height: 180px;
+      }
+
+      .submit-btn {
+        background: linear-gradient(135deg, var(--secondary-color), #c13584);
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        padding: 12px 0;
+        font-size: 1.08rem;
+        font-weight: 600;
+        cursor: pointer;
+        margin-top: 8px;
+        transition: background 0.2s;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+
+      .submit-btn:hover {
+        background: linear-gradient(135deg, #c13584, var(--secondary-color));
+      }
+
+      @media (max-width: 600px) {
+        #chatWindow,
+        .feedback-content {
+          width: 98vw;
+          min-width: unset;
+          padding: 18px 6vw 18px 6vw;
+        }
+        #feedbackBtn,
+        #chatToggle {
+          left: 10px;
+          right: 10px;
+          bottom: 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+      <div class="logo-section">
+        <div class="logo-icon">🔥</div>
+        <div class="logo-text">
+          <h1>PHOENIX EDGE</h1>
+          <p>Hardware Monitoring Control Plane</p>
+        </div>
+      </div>
+      <div class="user-section">
+        <div class="user-info">
+          <div class="user-name">{{ name }}</div>
+          <div class="user-role">{{ role|title }} Access</div>
+        </div>
+        <button class="logout-btn" onclick="window.location.href='/logout'">
+          <i class="fas fa-sign-out-alt"></i> Logout
+        </button>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <h2>Phoenix Edge: AI-Driven Predictive Hardware Monitoring</h2>
+      <p>
+        A smart hardware monitoring maintenance fleet of edge devices like SOMs,
+        assisted by a full-fledged microservice-based ecosystem. An orchestrator
+        hosted in the lab 24x7, communicating over LAN via APIs to individual
+        microservices running on each SOM.
+      </p>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-container">
+      <h2 class="section-title">Core Features & Capabilities</h2>
+
+      <!-- SOM Monitoring -->
+      <div class="feature-card">
+        <div class="feature-content">
+          <div class="feature-icon">📡</div>
+          <h3>SOM Monitoring</h3>
+          <p>
+            Real-time monitoring of System-on-Module devices with comprehensive
+            health checks and performance tracking.
+          </p>
+          <ul class="feature-list">
+            <li>
+              <i class="fas fa-check-circle"></i> Real-time sensing of
+              environment changes
+            </li>
+            <li>
+              <i class="fas fa-check-circle"></i> Failure detection and OS
+              metric collection
+            </li>
+            <li><i class="fas fa-check-circle"></i> Automated health checks</li>
+            <li>
+              <i class="fas fa-check-circle"></i> Secure data transmission to
+              control plane
+            </li>
+            <li>
+              <i class="fas fa-check-circle"></i> Individual microservice per
+              SOM
+            </li>
+          </ul>
+        </div>
+        <div class="feature-image">
+          <div class="feature-visual">
+            <span>📡</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Inventory Management -->
+      <a href="/inventory" style="text-decoration: none; color: inherit">
+        <div class="feature-card">
+          <div class="feature-content">
+            <div class="feature-icon">📦</div>
+            <h3>Inventory Management</h3>
+            <p>
+              Intelligent inventory tracking and forecasting system powered by
+              AI to optimize component availability and costs.
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-check-circle"></i> Requirement estimation based
+                on usage patterns
+              </li>
+              <li>
+                <i class="fas fa-check-circle"></i> Cost estimation & comparison
+              </li>
+              <li>
+                <i class="fas fa-check-circle"></i> Demand forecasting using ML
+                models
+              </li>
+              <li>
+                <i class="fas fa-check-circle"></i> Lab component monitoring
+              </li>
+              <li>
+                <i class="fas fa-check-circle"></i> Interactive helpdesk chatbot
+                for user assistance
+              </li>
+            </ul>
+          </div>
+          <div class="feature-image">
+            <div class="feature-visual">
+              <span>📦</span>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <!-- Lab Monitoring (Admin Only) -->
+      {% if role == 'admin' %}
+      <div class="feature-card">
+        <div class="feature-content">
+          <div class="feature-icon">🏢</div>
+          <h3>Lab Monitoring</h3>
+          <p>
+            Comprehensive lab-wide monitoring and control system for
+            administrators to oversee entire hardware infrastructure.
+          </p>
+          <ul class="feature-list">
+            <li>
+              <i class="fas fa-check-circle"></i> Fleet management dashboard
+            </li>
+            <li>
+              <i class="fas fa-check-circle"></i> Centralized metric ingestion
+              and storage
+            </li>
+            <li>
+              <i class="fas fa-check-circle"></i> Anomaly aggregation across all
+              devices
+            </li>
+            <li>
+              <i class="fas fa-check-circle"></i> Interactive visualization with
+              efficient UI/UX
+            </li>
+            <li>
+              <i class="fas fa-check-circle"></i> Detailed infographics of all
+              SOMs
+            </li>
+            <li>
+              <i class="fas fa-check-circle"></i> Database for data & metadata
+              management
+            </li>
+          </ul>
+        </div>
+        <div class="feature-image">
+          <div class="feature-visual">
+            <span>🏢</span>
+          </div>
+        </div>
+      </div>
+      {% endif %}
+
+      <!-- AI/ML Predictions -->
+      <div class="feature-card">
+        <div class="feature-content">
+          <div class="feature-icon">🤖</div>
+          <h3>AI/ML Predictive Analytics</h3>
+          <p>
+            Advanced machine learning models that predict hardware failures and
+            provide actionable insights.
+          </p>
+          <ul class="feature-list">
+            <li>
+              <i class="fas fa-check-circle"></i> Time-to-failure prediction
+              (RUL - Remaining Useful Life)
+            </li>
+            <li>
+              <i class="fas fa-check-circle"></i> Explainable AI for transparent
+              model decisions
+            </li>
+            <li>
+              <i class="fas fa-check-circle"></i> Continuous improvement via
+              MLOps lifecycle
+            </li>
+            <li>
+              <i class="fas fa-check-circle"></i> Identify failed components
+              from dmesg logs
+            </li>
+            <li>
+              <i class="fas fa-check-circle"></i> Schematic-specific agent
+              analysis
+            </li>
+          </ul>
+        </div>
+        <div class="feature-image">
+          <div class="feature-visual">
+            <span>🤖</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- GenAI Insights -->
+      <div class="feature-card">
+        <div class="feature-content">
+          <div class="feature-icon">🧠</div>
+          <h3>GenAI-Driven Insights</h3>
+          <p>
+            Leverage generative AI to extract meaningful insights about hardware
+            health and performance trends.
+          </p>
+          <ul class="feature-list">
+            <li>
+              <i class="fas fa-check-circle"></i> Natural language hardware
+              health reports
+            </li>
+            <li>
+              <i class="fas fa-check-circle"></i> Intelligent anomaly
+              explanations
+            </li>
+            <li>
+              <i class="fas fa-check-circle"></i> Automated recommendation
+              generation
+            </li>
+            <li>
+              <i class="fas fa-check-circle"></i> Trend analysis and forecasting
+            </li>
+            <li>
+              <i class="fas fa-check-circle"></i> Context-aware alert
+              prioritization
+            </li>
+          </ul>
+        </div>
+        <div class="feature-image">
+          <div class="feature-visual">
+            <span>🧠</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Alerting System -->
+      <div class="feature-card">
+        <div class="feature-content">
+          <div class="feature-icon">🔔</div>
+          <h3>Intelligent Alerting</h3>
+          <p>
+            Smart notification system that keeps you informed about critical
+            hardware issues and automates response workflows.
+          </p>
+          <ul class="feature-list">
+            <li>
+              <i class="fas fa-check-circle"></i> Email notifications for
+              critical events
+            </li>
+            <li>
+              <i class="fas fa-check-circle"></i> Automated ticket generation
+              for issues
+            </li>
+            <li>
+              <i class="fas fa-check-circle"></i> Self-healing: Alert components
+              with minimal impact
+            </li>
+            <li>
+              <i class="fas fa-check-circle"></i> Automated report generation
+            </li>
+            <li>
+              <i class="fas fa-check-circle"></i> Priority-based escalation
+            </li>
+          </ul>
+        </div>
+        <div class="feature-image">
+          <div class="feature-visual">
+            <span>🔔</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>
+        &copy; 2024 Phoenix Edge. All rights reserved. | Powered by AI &
+        Predictive Analytics
+      </p>
+    </footer>
+    <!-- Feedback Button -->
+    <button id="feedbackBtn">
+      <i class="fas fa-comment-dots"></i> Feedback
+    </button>
+
+    <!-- Chatbot -->
+    <div id="chatbot">
+      <button id="chatToggle">
+        <i class="fas fa-comments"></i>
+      </button>
+      <div id="chatWindow">
+        <div class="chat-header">
+          <span><i class="fas fa-robot"></i> Phoenix AI Assistant</span>
+          <button id="closeChat"><i class="fas fa-times"></i></button>
+        </div>
+        <div id="chatMessages">
+          <div class="message bot-message">
+            Hello! I'm the Phoenix Edge AI Assistant. How can I help you with
+            hardware monitoring today?
+          </div>
+        </div>
+        <form id="chatForm">
+          <input
+            type="text"
+            id="messageInput"
+            placeholder="Type your message..."
+            required
+          />
+          <button type="submit"><i class="fas fa-paper-plane"></i></button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Feedback Modal -->
+    <div id="feedbackModal">
+      <div class="feedback-content">
+        <div class="feedback-header">
+          <h2><i class="fas fa-comment-dots"></i> Send Feedback</h2>
+          <button id="closeFeedback"><i class="fas fa-times"></i></button>
+        </div>
+        <form id="feedbackForm">
+          <div class="form-group">
+            <label for="feedbackName">Name</label>
+            <input
+              type="text"
+              id="feedbackName"
+              placeholder="Enter your name"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="feedbackEmail">Email</label>
+            <input
+              type="email"
+              id="feedbackEmail"
+              placeholder="Enter your email"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="feedbackMessage">Message</label>
+            <textarea
+              id="feedbackMessage"
+              placeholder="Share your feedback or suggestions..."
+              required
+            ></textarea>
+          </div>
+          <button type="submit" class="submit-btn">
+            <i class="fas fa-paper-plane"></i> Submit Feedback
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      // Chatbot functionality
+      const chatToggle = document.getElementById("chatToggle");
+      const chatWindow = document.getElementById("chatWindow");
+      const closeChat = document.getElementById("closeChat");
+      const chatForm = document.getElementById("chatForm");
+      const messageInput = document.getElementById("messageInput");
+      const chatMessages = document.getElementById("chatMessages");
+
+      chatToggle.addEventListener("click", () => {
+        chatWindow.classList.toggle("active");
+      });
+
+      closeChat.addEventListener("click", () => {
+        chatWindow.classList.remove("active");
+      });
+
+      chatForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const userMsg = messageInput.value.trim();
+        if (!userMsg) return;
+
+        // Add user message
+        const userMsgDiv = document.createElement("div");
+        userMsgDiv.className = "message user-message";
+        userMsgDiv.textContent = userMsg;
+        chatMessages.appendChild(userMsgDiv);
+        messageInput.value = "";
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+
+        // Simulate bot response
+        setTimeout(() => {
+          const botMsgDiv = document.createElement("div");
+          botMsgDiv.className = "message bot-message";
+          botMsgDiv.textContent = getBotResponse(userMsg);
+          chatMessages.appendChild(botMsgDiv);
+          chatMessages.scrollTop = chatMessages.scrollHeight;
+        }, 1000);
+      });
+
+      function getBotResponse(msg) {
+        const lower = msg.toLowerCase();
+        if (lower.includes("som") || lower.includes("monitoring")) {
+          return "Phoenix Edge monitors System-on-Module devices in real-time, collecting OS metrics and detecting failures automatically. Each SOM runs its own microservice for efficient monitoring.";
+        } else if (lower.includes("inventory")) {
+          return "Our intelligent inventory management uses AI to forecast demand, estimate costs, and optimize component availability based on usage patterns.";
+        } else if (lower.includes("predict") || lower.includes("ai")) {
+          return "Phoenix Edge uses advanced ML models to predict hardware failures (RUL - Remaining Useful Life) and provides explainable AI insights for transparent decision-making.";
+        } else if (lower.includes("alert")) {
+          return "Our intelligent alerting system sends email notifications for critical events, generates automated tickets, and implements self-healing for components with minimal impact.";
+        } else if (lower.includes("help")) {
+          return "I can help you with questions about SOM monitoring, inventory management, AI predictions, alerting systems, and more. What would you like to know?";
+        }
+        return "Thank you for your question! For detailed information, please check our feature documentation or contact support.";
+      }
+
+      // Feedback modal functionality
+      const feedbackBtn = document.getElementById("feedbackBtn");
+      const feedbackModal = document.getElementById("feedbackModal");
+      const closeFeedback = document.getElementById("closeFeedback");
+      const feedbackForm = document.getElementById("feedbackForm");
+
+      feedbackBtn.addEventListener("click", () => {
+        feedbackModal.classList.add("active");
+      });
+
+      closeFeedback.addEventListener("click", () => {
+        feedbackModal.classList.remove("active");
+      });
+
+      feedbackModal.addEventListener("click", (e) => {
+        if (e.target === feedbackModal) {
+          feedbackModal.classList.remove("active");
+        }
+      });
+
+      feedbackForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const name = document.getElementById("feedbackName").value;
+        const email = document.getElementById("feedbackEmail").value;
+        const message = document.getElementById("feedbackMessage").value;
+
+        // Here you would send the feedback to your server
+        alert("Thank you for your feedback! We appreciate your input.");
+        feedbackForm.reset();
+        feedbackModal.classList.remove("active");
+      });
+    </script>
+  </body>
+</html>
